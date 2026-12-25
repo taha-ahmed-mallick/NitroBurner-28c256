@@ -233,7 +233,7 @@ void read(uint16_t start, uint16_t stop)
             if (address % 16 == 15)
             {
                 firstRead = false;
-                sprintf(format, "0x%04X : %02x %02x %02x %02x %02x %02x %02x %02x  %02x %02x %02x %02x %02x %02x %02x %02x\n", address - 15, prevData[0], prevData[1], prevData[2], prevData[3], prevData[4], prevData[5], prevData[6], prevData[7], prevData[8], prevData[9], prevData[10], prevData[11], prevData[12], prevData[13], prevData[14], prevData[15]);
+                sprintf(format, "0x%04X : %02x %02x %02x %02x %02x %02x %02x %02x  %02x %02x %02x %02x %02x %02x %02x %02x\r\n", address - 15, prevData[0], prevData[1], prevData[2], prevData[3], prevData[4], prevData[5], prevData[6], prevData[7], prevData[8], prevData[9], prevData[10], prevData[11], prevData[12], prevData[13], prevData[14], prevData[15]);
                 Serial.print(format);
             }
         }
@@ -250,7 +250,7 @@ void read(uint16_t start, uint16_t stop)
                     if (address == stop)
                     {
                         char format[16];
-                        sprintf(format, "0x%04X : *\n", address - 15);
+                        sprintf(format, "0x%04X : *\r\n", address - 15);
                         Serial.print(format);
                     }
                 }
@@ -260,10 +260,10 @@ void read(uint16_t start, uint16_t stop)
                     {
                         patternPrinted = false;
                         char format[16];
-                        sprintf(format, "0x%04X : *\n", address - 31);
+                        sprintf(format, "0x%04X : *\r\n", address - 31);
                         Serial.print(format);
                     }
-                    sprintf(format, "0x%04X : %02x %02x %02x %02x %02x %02x %02x %02x  %02x %02x %02x %02x %02x %02x %02x %02x\n", address - 15, currentData[0], currentData[1], currentData[2], currentData[3], currentData[4], currentData[5], currentData[6], currentData[7], currentData[8], currentData[9], currentData[10], currentData[11], currentData[12], currentData[13], currentData[14], currentData[15]);
+                    sprintf(format, "0x%04X : %02x %02x %02x %02x %02x %02x %02x %02x  %02x %02x %02x %02x %02x %02x %02x %02x\r\n", address - 15, currentData[0], currentData[1], currentData[2], currentData[3], currentData[4], currentData[5], currentData[6], currentData[7], currentData[8], currentData[9], currentData[10], currentData[11], currentData[12], currentData[13], currentData[14], currentData[15]);
                     Serial.print(format);
                     // Copy currentData to prevData for the next comparison
                     memcpy(prevData, currentData, 16);
@@ -329,7 +329,7 @@ void blank(uint16_t start = 0x0000, uint16_t stop = 0x7fff)
         Serial.print(format);
     }
     PORTC |= (1 << CE); // CE HIGH (Inactive)
-    Serial.println("\n====================Blanking Complete====================");
+    Serial.println("\r\n====================Blanking Complete====================");
 }
 
 void write(uint16_t addr, uint8_t data)
