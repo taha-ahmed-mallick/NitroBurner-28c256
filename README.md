@@ -17,7 +17,7 @@ The firmware is written in C++ using PlatformIO and can be found in `src/main.cp
 
 ## Features
 
-- A VS Code extension
+- A CLI program
 - Compatible with Arduino Uno and Nano
 - Software Data Protection(SDP) lock/unlock support
 - Uses Hardware SPI for fast address shifting
